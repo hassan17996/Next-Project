@@ -1,0 +1,22 @@
+{
+  "name": "nextjs-shop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"next dev\" \"json-server --watch db.json --port 3001\"",
+    "build": "next build",
+    "start": "next start",
+    "api": "json-server --watch db.json --port 3001"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "concurrently": "^9.1.0",
+    "json-server": "^0.17.4",
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-slick": "^0.30.2",
+    "slick-carousel": "^1.8.1"
+  }
+}
