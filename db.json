@@ -1,0 +1,52 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "iPhone 9",
+      "description": "An apple mobile which is nothing like apple",
+      "price": 549,
+      "stock": 94,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/1/thumbnail.jpg"
+    },
+    {
+      "id": 2,
+      "title": "iPhone X",
+      "description": "SIM-Free, Model A19211 6.5-inch Super Retina HD display with OLED technology",
+      "price": 899,
+      "stock": 34,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/2/thumbnail.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Samsung Universe 9",
+      "description": "Samsung's new variant which goes beyond Galaxy by upgrading with a space-like hardware",
+      "price": 1249,
+      "stock": 36,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/3/thumbnail.jpg"
+    },
+    {
+      "id": 4,
+      "title": "OPPOF19",
+      "description": "OPPO F19 is officially announced on April 2021.",
+      "price": 280,
+      "stock": 123,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/4/thumbnail.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Huawei P30",
+      "description": "Huawei's re-badged P30 Pro New Edition was officially announced in May 2020",
+      "price": 499,
+      "stock": 32,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/5/thumbnail.jpg"
+    },
+    {
+      "id": 6,
+      "title": "MacBook Pro",
+      "description": "MacBook Pro 2021 with mini-LED display may be one of the best notebooks if you need long battery life",
+      "price": 1749,
+      "stock": 83,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/6/thumbnail.jpg"
+    }
+  ]
+}
