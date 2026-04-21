@@ -1,84 +1,110 @@
-# NexShop — Day 2
+# SHNGILILA — Next.js + MongoDB Shop
 
-Extends Day 1 with ISR, SSR, Buy Product, and Total Price features.
+A full-stack Next.js 14 application with MongoDB + Mongoose, featuring ISR, SSR, full CRUD, and a Buy Product feature.
 
-## Setup & Run
+---
 
+## 🚀 Quick Start
+
+### 1. Install dependencies
 ```bash
 npm install
+```
+
+### 2. Set up `.env.local`
+Edit `.env.local` and add your MongoDB connection string:
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/nexshop
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+```
+
+### 3. Start the dev server
+```bash
 npm run dev
 ```
 
-Runs:
-- **JSON Server** on `http://localhost:3001` (mock backend)
-- **Next.js** on `http://localhost:3000`
-
-## New Features vs Day 1
-
-### 1. ISR — Incremental Static Regeneration
-
-| Page | Method | Revalidate |
-|------|--------|------------|
-| `/products` | `getStaticProps` | 30 seconds |
-| `/products/[id]` | `getStaticPaths` + `getStaticProps` | 60 seconds |
-
-Pages are pre-rendered at build time and automatically regenerated in the background without a full rebuild.
-
-### 2. Buy Product Button
-
-- Available on both the product card (list page) and the product detail page
-- Clicking **Buy Now** reduces the stock count by 1
-- On the detail page, stock is PATCHed to JSON Server immediately
-- Out-of-stock products disable the button automatically
-
-### 3. Total Price Calculation
-
-- Tracked on the `/products` page in React state
-- A summary bar appears when any item is purchased, showing:
-  - Number of items bought
-  - Total price of all purchases
-  - Clear Cart button to reset
-
-### 4. SSR News Page — `/news`
-
-- Uses `getServerSideProps` — data is fetched fresh on **every** request
-- Displays simulated news articles
-- A **random toast notification** appears on each page load (e.g. "Breaking News: Product updated successfully!")
-- Toast auto-dismisses after 5 seconds
-
-## Project Structure
-
+### 4. Seed the database (first time only)
+Send a POST request to seed dummy data:
 ```
-pages/
-  index.js              # Home page
-  products/
-    index.js            # Products list (ISR - revalidate: 30s)
-    [id].js             # Product detail (ISR - revalidate: 60s)
-    form.js             # Add / Edit form
-  news/
-    index.js            # News page (SSR - getServerSideProps)
-  contactus.js
-  404.js
-components/
-  Navbar.js             # Includes News link
-  Footer.js
-  ProductCard.js        # Buy Now button + stock badge
-  ProductForm.js        # Create/Edit with stock field
-  Toast.js              # Random SSR toast notification
-services/
-  productService.js     # CRUD via JSON Server
-styles/
-  globals.css
-db.json                 # JSON Server mock database
+POST http://localhost:3000/api/seed
 ```
 
-## API Endpoints (JSON Server)
+---
 
-| Method | Endpoint        | Action            |
-|--------|-----------------|-------------------|
-| GET    | /products       | Get all products  |
-| GET    | /products/:id   | Get product by ID |
-| POST   | /products       | Create product    |
-| PUT    | /products/:id   | Full update       |
-| PATCH  | /products/:id   | Partial update (stock) |
-| DELETE | /products/:id   | Delete product    |
+## 📁 Project Structure
+
+```
+src/
+├── lib/
+│   └── mongodb.js          # Mongoose connection (singleton)
+├── models/
+│   ├── user.js             # User schema
+│   └── product.js          # Product schema
+├── data/
+│   ├── users.js            # Dummy seed users
+│   └── products.js         # Dummy seed products
+├── services/
+│   ├── productService.js   # Product API helpers
+│   └── userService.js      # User API helpers
+├── components/
+│   ├── Navbar.js
+│   ├── ProductCard.js
+│   └── ProductForm.js
+└── pages/
+    ├── index.js
+    ├── news/index.js        # SSR + random toast
+    ├── products/
+    │   ├── index.js         # ISR list
+    │   ├── form.js          # Create/Edit
+    │   └── [id]/index.js   # ISR detail + Buy
+    ├── users/
+    │   ├── index.js         # ISR list + inline CRUD
+    │   └── [id].js         # ISR detail + Buy Product
+    └── api/
+        ├── seed.js
+        ├── news.js
+        ├── products/
+        │   ├── index.js    # GET all / POST
+        │   └── [id].js     # GET / PUT / DELETE
+        └── users/
+            ├── index.js    # GET all / POST
+            ├── [id].js     # GET / PUT / DELETE
+            └── buy.js      # POST buy product
+```
+
+---
+
+## 🔌 API Reference
+
+### Products
+| Method | Endpoint            | Action          |
+|--------|---------------------|-----------------|
+| GET    | /api/products       | Get all         |
+| POST   | /api/products       | Create          |
+| GET    | /api/products/:id   | Get by ID       |
+| PUT    | /api/products/:id   | Update          |
+| DELETE | /api/products/:id   | Delete          |
+
+### Users
+| Method | Endpoint         | Action          |
+|--------|------------------|-----------------|
+| GET    | /api/users       | Get all         |
+| POST   | /api/users       | Create          |
+| GET    | /api/users/:id   | Get by ID       |
+| PUT    | /api/users/:id   | Update          |
+| DELETE | /api/users/:id   | Delete          |
+| POST   | /api/users/buy   | Buy a product   |
+
+Buy body: `{ "userId": "...", "productId": "..." }`
+
+---
+
+## ⚡ Rendering Strategies
+
+| Page             | Strategy | Revalidate |
+|------------------|----------|------------|
+| /products        | ISR      | 30s        |
+| /products/[id]   | ISR      | 30s        |
+| /users           | ISR      | 30s        |
+| /users/[id]      | ISR      | 30s        |
+| /news            | SSR      | per-request|

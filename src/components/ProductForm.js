@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { createProduct, updateProduct } from '@/services/productService';
 
-const EMPTY = { name: '', description: '', price: '', stock: '', image: '' };
+const EMPTY = { name: '', description: '', price: '', stock: '', image: '', category: '' };
 
 function toFormShape(product) {
   if (!product) return EMPTY;
@@ -12,6 +12,7 @@ function toFormShape(product) {
     price: product.price || '',
     stock: product.stock || '',
     image: product.thumbnail || '',
+    category: product.category || '',
   };
 }
 
@@ -31,11 +32,9 @@ export default function ProductForm({ initial }) {
     if (!form.description.trim()) e.description = 'Description is required.';
     if (!form.price || isNaN(form.price) || Number(form.price) <= 0)
       e.price = 'Enter a valid price greater than 0.';
-    if (!form.stock || isNaN(form.stock) || Number(form.stock) < 0)
+    if (form.stock === '' || isNaN(form.stock) || Number(form.stock) < 0)
       e.stock = 'Enter a valid stock quantity (0 or more).';
-    if (!form.image.trim()) {
-      e.image = 'Image URL is required.';
-    } else {
+    if (form.image.trim()) {
       try { new URL(form.image); } catch { e.image = 'Enter a valid URL.'; }
     }
     return e;
@@ -43,8 +42,8 @@ export default function ProductForm({ initial }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
   const handleSubmit = async (e) => {
@@ -59,9 +58,10 @@ export default function ProductForm({ initial }) {
         price: parseFloat(form.price),
         stock: parseInt(form.stock, 10),
         thumbnail: form.image,
+        category: form.category || 'General',
       };
       if (isEdit) {
-        await updateProduct(initial.id, payload);
+        await updateProduct(initial._id, payload);
         setSuccess('Product updated successfully!');
       } else {
         await createProduct(payload);
@@ -69,8 +69,8 @@ export default function ProductForm({ initial }) {
         setForm(EMPTY);
       }
       setTimeout(() => router.push('/products'), 1200);
-    } catch {
-      setErrors({ global: 'Something went wrong. Please try again.' });
+    } catch (err) {
+      setErrors({ global: err.message || 'Something went wrong. Please try again.' });
     } finally {
       setLoading(false);
     }
@@ -105,9 +105,7 @@ export default function ProductForm({ initial }) {
           </div>
           <div>
             <h4 className="mb-0 fw-bold text-light">{isEdit ? 'Edit Product' : 'Add New Product'}</h4>
-            <p className="mb-0 text-secondary small">
-              {isEdit ? 'Update the fields below' : 'Fill in the details below'}
-            </p>
+            <p className="mb-0 text-secondary small">{isEdit ? 'Update the fields below' : 'Fill in the details below'}</p>
           </div>
         </div>
 
@@ -125,8 +123,15 @@ export default function ProductForm({ initial }) {
         <form onSubmit={handleSubmit} noValidate>
           <Field label="Product Name" name="name" placeholder="e.g. Wireless Headphones" />
           <Field label="Description" name="description" placeholder="Short product description…" rows={3} />
-          <Field label="Price (USD)" name="price" type="number" placeholder="e.g. 99.99" />
-          <Field label="Stock Quantity" name="stock" type="number" placeholder="e.g. 50" />
+          <div className="row g-3 mb-3">
+            <div className="col-6">
+              <Field label="Price (USD)" name="price" type="number" placeholder="e.g. 99.99" />
+            </div>
+            <div className="col-6">
+              <Field label="Stock Quantity" name="stock" type="number" placeholder="e.g. 50" />
+            </div>
+          </div>
+          <Field label="Category" name="category" placeholder="e.g. Audio, Peripherals…" />
           <Field label="Image URL" name="image" type="url" placeholder="https://example.com/image.jpg" />
 
           {form.image && (() => { try { new URL(form.image); return true; } catch { return false; } })() && (
@@ -136,24 +141,16 @@ export default function ProductForm({ initial }) {
                 src={form.image} alt="preview"
                 className="w-100 rounded border border-secondary"
                 style={{ maxHeight: 220, objectFit: 'cover' }}
-                onError={e => e.target.style.display = 'none'}
+                onError={(e) => (e.target.style.display = 'none')}
               />
             </div>
           )}
 
           <div className="d-flex gap-3 mt-4">
-            <button
-              type="button"
-              onClick={() => router.back()}
-              className="btn btn-outline-secondary flex-fill fw-semibold"
-            >
+            <button type="button" onClick={() => router.back()} className="btn btn-outline-secondary flex-fill fw-semibold">
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn btn-primary flex-fill fw-bold"
-            >
+            <button type="submit" disabled={loading} className="btn btn-primary flex-fill fw-bold">
               {loading
                 ? <><span className="spinner-border spinner-border-sm me-2" />Saving…</>
                 : isEdit ? 'Update Product' : 'Create Product'}

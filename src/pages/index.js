@@ -1,33 +1,75 @@
 import Head from 'next/head';
 import Link from 'next/link';
 
+const features = [
+  { icon: 'bi-shield-check', title: 'Quality Assured', desc: 'Every product is curated and vetted by our team for premium quality.' },
+  { icon: 'bi-lightning-charge', title: 'Fast Delivery', desc: 'Lightning-fast shipping so you get your gear when you need it.' },
+  { icon: 'bi-arrow-repeat', title: 'Easy Returns', desc: '30-day hassle-free returns with no questions asked.' },
+  { icon: 'bi-headset', title: '24/7 Support', desc: 'Our team is always here to help you with anything you need.' },
+];
+
 export default function Home() {
   return (
     <>
-      <Head><title>NexShop — Home</title></Head>
+      <Head>
+        <title>SHNGILILA — Premium Tech Products</title>
+        <meta name="description" content="Shop the latest premium tech products at SHNGILILA." />
+      </Head>
 
-      <div className="py-5 bg-dark text-light">
-        <div className="container text-center py-5">
-          <div
-            className="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4"
-            style={{ width: 100, height: 100 }}
-          >
-            <i className="bi bi-bag-heart-fill text-primary" style={{ fontSize: '2.5rem' }} />
-          </div>
-          <h1 className="fw-bold display-5 mb-3">Welcome to SHNGILILA</h1>
-          <p className="text-secondary fs-5 mb-4" style={{ maxWidth: 500, margin: '0 auto' }}>
-            Your go-to destination for premium tech products. Browse, manage, and shop the best gear.
+      <section className="py-2 text-center bg-dark text-light">
+        <div className="container py-3 mt-4">
+
+          <h1 className="display-4 fw-bold mb-4">
+            Premium Gear for <span className="text-primary">Modern Creators</span>
+          </h1>
+
+          <p className="lead text-secondary mx-auto mb-4" style={{ maxWidth: 520 }}>
+            Discover a handpicked collection of high-performance tech products built for the workspace of tomorrow.
           </p>
-          <div className="d-flex gap-3 justify-content-center flex-wrap">
-            <Link href="/products" className="btn btn-primary btn-lg fw-semibold px-5">
-              <i className="bi bi-grid me-2" />Browse Products
+
+          <div className="d-flex justify-content-center gap-3 flex-wrap mb-4">
+            <Link href="/products" className="btn btn-primary btn-lg fw-bold px-5">
+              <i className="bi bi-grid-fill me-2" />Browse Products
             </Link>
             <Link href="/products/form" className="btn btn-outline-secondary btn-lg fw-semibold px-5">
-              <i className="bi bi-plus-lg me-2" />Add Product
+              <i className="bi bi-plus-circle me-2" />Add Product
             </Link>
           </div>
+
+          <div className="d-flex justify-content-center gap-5 flex-wrap">
+            {[['200+', 'Products'], ['50K+', 'Happy Customers'], ['4.8★', 'Average Rating']].map(([val, label]) => (
+              <div key={label} className="text-center">
+                <div className="fs-3 fw-bold text-light">{val}</div>
+                <div className="text-secondary small">{label}</div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="py-2 bg-dark text-light">
+        <div className="container py-3">
+          <div className="text-center mb-4">
+            <h2 className="fw-bold text-light">Why Choose SHNGILILA?</h2>
+            <p className="text-secondary">We are committed to making your shopping experience exceptional.</p>
+          </div>
+          <div className="row">
+            {features.map(({ icon, title, desc }) => (
+              <div key={title} className="col-sm-6 col-lg-3">
+                <div className="card h-100 bg-dark border-secondary text-center p-4">
+                  <div className="mb-3">
+                    <span className="p-3 rounded-3 bg-primary bg-opacity-10 d-inline-flex">
+                      <i className={`bi ${icon} text-primary fs-3`} />
+                    </span>
+                  </div>
+                  <h6 className="fw-bold text-light mb-2">{title}</h6>
+                  <p className="text-secondary small mb-0">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

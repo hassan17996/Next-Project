@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
+// pages not display navbar and footer
 const NO_LAYOUT_ROUTES = ['/404'];
 
 export default function App({ Component, pageProps }) {
@@ -13,7 +14,7 @@ export default function App({ Component, pageProps }) {
   const showLayout = !NO_LAYOUT_ROUTES.includes(router.pathname);
 
   useEffect(() => {
-    import('bootstrap/dist/js/bootstrap.bundle.min.js');
+    import("bootstrap/dist/js/bootstrap.bundle.min.js");
   }, []);
 
   return (

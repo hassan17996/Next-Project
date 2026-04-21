@@ -1,42 +1,54 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://dummyjson.com';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
 export async function getAllProducts() {
-  const res = await fetch(`${BASE_URL}/products?limit=0`);
+  const res = await fetch(`${BASE_URL}/api/products`);
   if (!res.ok) throw new Error('Failed to fetch products');
   const json = await res.json();
-  return json.products;
+  return json.data;
 }
 
 export async function getProductById(id) {
-  const res = await fetch(`${BASE_URL}/products/${id}`);
+  const res = await fetch(`${BASE_URL}/api/products/${id}`);
   if (!res.ok) throw new Error(`Failed to fetch product with id ${id}`);
-  return res.json();
+  const json = await res.json();
+  return json.data;
 }
 
 export async function createProduct(data) {
-  const res = await fetch(`${BASE_URL}/products/add`, {
+  const res = await fetch(`${BASE_URL}/api/products`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error('Failed to create product');
-  return res.json();
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.message || 'Failed to create product');
+  }
+  const json = await res.json();
+  return json.data;
 }
 
 export async function updateProduct(id, data) {
-  const res = await fetch(`${BASE_URL}/products/${id}`, {
+  const res = await fetch(`${BASE_URL}/api/products/${id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error('Failed to update product');
-  return res.json();
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.message || 'Failed to update product');
+  }
+  const json = await res.json();
+  return json.data;
 }
 
 export async function deleteProduct(id) {
-  const res = await fetch(`${BASE_URL}/products/${id}`, {
+  const res = await fetch(`${BASE_URL}/api/products/${id}`, {
     method: 'DELETE',
   });
-  if (!res.ok) throw new Error('Failed to delete product');
-  return true;
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.message || 'Failed to delete product');
+  }
+  return res.json();
 }
